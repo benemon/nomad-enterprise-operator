@@ -83,7 +83,7 @@ func TestServiceMonitorContent(t *testing.T) {
 	var dropsDispatch bool
 	for _, rc := range ep.MetricRelabelConfigs {
 		if rc.Action == "drop" && len(rc.SourceLabels) == 1 && rc.SourceLabels[0] == "exported_job" &&
-			strings.Contains(rc.Regex, "dispatch") {
+			rc.Regex != nil && strings.Contains(*rc.Regex, "dispatch") {
 			dropsDispatch = true
 		}
 	}
