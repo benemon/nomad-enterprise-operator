@@ -159,7 +159,7 @@ func (p *MonitoringPhase) ensureServiceMonitor(ctx context.Context, cluster *nom
 					MetricRelabelConfigs: []monitoringv1.RelabelConfig{
 						{
 							SourceLabels: []monitoringv1.LabelName{"exported_job"},
-							Regex:        ".*dispatch-.*",
+							Regex:        ptr.To(".*dispatch-.*"),
 							Action:       "drop",
 						},
 					},

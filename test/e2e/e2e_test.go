@@ -2573,12 +2573,16 @@ spec:
 
 			// The autopilot status can still read healthy from before the
 			// deletion, so wait for the replacement pod itself before
-			// judging the quorum or reading its log.
+			// judging the quorum or reading its log. Polled because the
+			// pod does not exist until the StatefulSet recreates it.
 			By("waiting for the replacement pod to become ready")
-			cmd = exec.Command("kubectl", "wait", "--for=condition=Ready",
-				"pod/"+scaleDownClusterName+"-1", "-n", namespace, "--timeout=5m")
-			_, err = utils.Run(cmd)
-			Expect(err).NotTo(HaveOccurred())
+			Eventually(func(g Gomega) {
+				cmd := exec.Command("kubectl", "get", "pod", scaleDownClusterName+"-1", "-n", namespace,
+					"-o", "jsonpath={.status.containerStatuses[0].ready}")
+				output, err := utils.Run(cmd)
+				g.Expect(err).NotTo(HaveOccurred())
+				g.Expect(output).To(Equal("true"))
+			}, 5*time.Minute, 5*time.Second).Should(Succeed())
 
 			By("waiting for the quorum to recover natively")
 			Eventually(func(g Gomega) {
