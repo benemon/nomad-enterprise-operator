@@ -89,7 +89,7 @@ jobs:
       # Dependabot-triggered runs get a read-only token that cannot
       # create check runs, so the report step is skipped for them.
       - name: Publish test report
-        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13 # v3.3.3
         if: ${{ always() && github.actor != 'dependabot[bot]' }}
         with:
           name: Unit Test Results
